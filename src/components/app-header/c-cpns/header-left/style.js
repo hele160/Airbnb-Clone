@@ -5,7 +5,7 @@ export const LeftWrapper = styled.div`
   display: flex;
   align-items: center;
   .logo {
-    color: ${props => props.theme.color.primary};
+    color: ${props => props.theme.color.primaryColor};
     cursor: pointer;
     margin-left: 25px;
   }
