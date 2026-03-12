@@ -1,7 +1,8 @@
 import { memo } from "react";
+import { HomeWrapper } from "./style";
 
 const Home = memo(() => {
-  return <div>Home Page</div>;
+  return <HomeWrapper>Home Page</HomeWrapper>;
 });
 
 export default Home;
