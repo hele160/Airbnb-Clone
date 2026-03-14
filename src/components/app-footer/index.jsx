@@ -2,7 +2,7 @@ import { memo } from 'react'
 
 const AppFooter= memo(() => {
   return (
-    <div>Header</div>
+    <div>Footer</div>
   )
 })
 
