@@ -15,7 +15,7 @@ export default defineConfig({
     alias: {
       "@": resolve( "./src"),
       "components": resolve( "./src/components"),
-      "utils": resolve("./src/utils"),    
+      "utils": resolve("./src/utils"),  
     }
   },
 

@@ -1,4 +1,14 @@
 const theme = {
+  // 配置palette便于MUI识别
+  palette: {
+    mode: "light",
+    primary: {
+      main: "#ff385c"
+    },
+    secondary: {
+      main: "#00848A"
+    }
+  },
   color: {
     primaryColor: "#ff385c",
     secondaryColor: "#00848A"
