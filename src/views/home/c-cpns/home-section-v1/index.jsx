@@ -13,7 +13,7 @@ const HomeSectionV1 = memo((props) => {
       <SectionHeader title={infoData.title}>
         <h2>{infoData.title}</h2>
       </SectionHeader>
-      <RoomList roomList={infoData} />
+      <RoomList roomList={infoData.list} itemWidth="25%" />
     </SectionV1Wrapper>
   );
 });

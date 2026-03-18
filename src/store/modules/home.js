@@ -1,4 +1,4 @@
-import { getHomeGoodPriceData, getHomeHighScoreData } from "@/services";
+import { getHomeGoodPriceData, getHomeHighScoreData,getHomeDiscountData } from "@/services";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 // 异步网络请求操作
@@ -11,6 +11,9 @@ export const fetchHomeDataAction = createAsyncThunk("fetchData", (payload, { dis
   getHomeHighScoreData().then(res => {
     dispatch(changeHighScoreInfoAction(res))
   });
+  getHomeDiscountData().then(res => {
+    dispatch(changeDiscountInfoAction(res))
+  });
 
 })
 
@@ -18,7 +21,8 @@ const homeSlice = createSlice({
   name: "home",
   initialState: {
     goodPriceInfo: {},
-    highScoreInfo: {}
+    highScoreInfo: {},
+    discountInfo: {},
   },
   reducers: {
     changeHighScoreInfoAction(state, action) {
@@ -27,12 +31,15 @@ const homeSlice = createSlice({
     changeGoodPriceInfoAction(state, action) {
       state.goodPriceInfo = action.payload
     },
+    changeDiscountInfoAction(state, action) {
+      state.discountInfo = action.payload
+    },
 
   },
 })
 
 // 导出方法，该方法与上面的reducer不一致（但是强制绑定，该方法执行必然导致reducer中的同名方法执行，后者生成Redux会在actions参数中产生一个同名的工具函数），是用来外部调用来生成对应的action的工具函数，然后调用dispatch通过reducer进行实际修改
-export const { changeGoodPriceInfoAction, changeHighScoreInfoAction } = homeSlice.actions
+export const { changeGoodPriceInfoAction, changeHighScoreInfoAction,changeDiscountInfoAction } = homeSlice.actions
 
 // reducer是为了接收actions并且找到对应切片的方法并修改，相当于执行官
 export default homeSlice.reducer

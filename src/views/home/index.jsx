@@ -1,17 +1,21 @@
 import { memo, useEffect } from "react";
 import { shallowEqual, useDispatch, useSelector } from "react-redux";
 
+import SectionHeader from "@/components/section-header";
 import { HomeWrapper } from "./style";
 import HomeBanner from "./c-cpns/home-banner";
 import { fetchHomeDataAction } from "@/store/modules/home";
 import HomeSectionV1 from "./c-cpns/home-section-v1";
+import HomeSectionV2 from "./c-cpns/home-section-v2";
+import RoomList from "@/components/section-rooms";
 
 const Home = memo(() => {
   //从Redux中获取数据
-  const { goodPriceInfo,highScoreInfo } = useSelector(
+  const { goodPriceInfo,highScoreInfo,discountInfo } = useSelector(
     (state) => ({
       goodPriceInfo: state.home.goodPriceInfo,
       highScoreInfo: state.home.highScoreInfo,
+      discountInfo: state.home.discountInfo,
     }),
     shallowEqual,
   );
@@ -22,12 +26,15 @@ const Home = memo(() => {
   }, [dispatch]);
   return (
     <HomeWrapper>
-      {/* 首页封面 */}
       <HomeBanner />
       <div className="content">
-        {/* high score模块 */}
+        {/* 折扣数据 */}
+        <div className="discount">
+          <SectionHeader title={discountInfo.title} subtitle={discountInfo.subtitle} ></SectionHeader>
+          <RoomList roomList={discountInfo?.dest_list?.["成都"]} itemWidth="33.3333%"  />
+        </div>
+        {/* <HomeSectionV2  /> */}
         <HomeSectionV1 infoData={highScoreInfo} />
-        {/* good price模块 */}
         <HomeSectionV1 infoData={goodPriceInfo} />
       </div>
     </HomeWrapper>

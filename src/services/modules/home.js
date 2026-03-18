@@ -11,3 +11,8 @@ export function getHomeHighScoreData() {
     url: "/home/highscore"
   })
 }
+export function getHomeDiscountData() {
+  return RayRequest.get({
+    url: "/home/discount"
+  })
+}

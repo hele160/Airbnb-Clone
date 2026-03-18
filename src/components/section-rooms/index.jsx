@@ -6,11 +6,11 @@ import { RoomsWrapper } from "./style";
 
 // 将RoomList组件抽离出来，专门负责渲染房间列表
 const RoomList = memo((props) => {
-  const { roomList } = props;
+  const { roomList, itemWidth } = props;
   return (
     <RoomsWrapper>
-      { roomList?.list?.slice(0, 8).map((item) => (
-        <RoomItem itemData={item} key={item.id} />
+      { roomList?.slice(0, 8).map((item) => (
+        <RoomItem itemData={item} key={item.id} itemWidth={itemWidth} />
       ))}
     </RoomsWrapper>
   );
@@ -18,6 +18,7 @@ const RoomList = memo((props) => {
 
 RoomList.propTypes = {
   roomList: PropTypes.object,
+  itemWidth: PropTypes.string,
 };
 
 export default RoomList;
