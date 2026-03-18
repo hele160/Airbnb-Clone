@@ -1,18 +1,17 @@
 import { memo, useEffect } from "react";
 import { shallowEqual, useDispatch, useSelector } from "react-redux";
 
-
 import { HomeWrapper } from "./style";
 import HomeBanner from "./c-cpns/home-banner";
 import { fetchHomeDataAction } from "@/store/modules/home";
-import SectionHeader from "@/components/section-header";
-import RoomItem from "@/components/room-item";
+import HomeSectionV1 from "./c-cpns/home-section-v1";
 
 const Home = memo(() => {
   //从Redux中获取数据
-  const { goodPriceInfo } = useSelector(
+  const { goodPriceInfo,highScoreInfo } = useSelector(
     (state) => ({
       goodPriceInfo: state.home.goodPriceInfo,
+      highScoreInfo: state.home.highScoreInfo,
     }),
     shallowEqual,
   );
@@ -26,21 +25,11 @@ const Home = memo(() => {
       {/* 首页封面 */}
       <HomeBanner />
       <div className="content">
+        {/* high score模块 */}
+        <HomeSectionV1 infoData={highScoreInfo} />
         {/* good price模块 */}
-        <div className="good-price">
-          {/* 模块标题 */}
-          <SectionHeader title={goodPriceInfo.title}>
-            <h2>{goodPriceInfo.title}</h2>
-          </SectionHeader>
-          {/* 模块内容 */}
-          <ul className="room-list" >
-            {goodPriceInfo.list?.slice(0,8).map((item) => (
-              <RoomItem itemData={item} key={item.id} />
-            ))}
-          </ul>
-        </div>
+        <HomeSectionV1 infoData={goodPriceInfo} />
       </div>
-
     </HomeWrapper>
   );
 });

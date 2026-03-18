@@ -6,3 +6,8 @@ export function getHomeGoodPriceData() {
     url: "/home/goodprice"
   })
 }
+export function getHomeHighScoreData() {
+  return RayRequest.get({
+    url: "/home/highscore"
+  })
+}
