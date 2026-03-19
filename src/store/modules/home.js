@@ -1,4 +1,4 @@
-import { getHomeGoodPriceData, getHomeHighScoreData,getHomeDiscountData } from "@/services";
+import { getHomeGoodPriceData, getHomeHighScoreData,getHomeDiscountData,getHomeHotRecommendData } from "@/services";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 // 异步网络请求操作
@@ -14,6 +14,9 @@ export const fetchHomeDataAction = createAsyncThunk("fetchData", (payload, { dis
   getHomeDiscountData().then(res => {
     dispatch(changeDiscountInfoAction(res))
   });
+  getHomeHotRecommendData().then(res => {
+    dispatch()
+  })
 
 })
 
