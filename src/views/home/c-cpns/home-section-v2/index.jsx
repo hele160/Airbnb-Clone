@@ -5,6 +5,7 @@ import { SectionV2Wrapper } from "./style";
 import SectionHeader from "@/components/section-header";
 import RoomList from "@/components/section-rooms";
 import SectionTabs from "@/components/section-tabs";
+import SectionFooter from "@/components/section-footer";
 
 const HomeSectioinV2 = memo((props) => {
   const { infoData } = props;
@@ -27,6 +28,7 @@ const HomeSectioinV2 = memo((props) => {
         roomList={infoData?.dest_list?.[name]}
         itemWidth="33.3333%"
       />
+      <SectionFooter name={name} />
     </SectionV2Wrapper>
   );
 });

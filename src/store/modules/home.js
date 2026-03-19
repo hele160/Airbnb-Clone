@@ -15,7 +15,7 @@ export const fetchHomeDataAction = createAsyncThunk("fetchData", (payload, { dis
     dispatch(changeDiscountInfoAction(res))
   });
   getHomeHotRecommendData().then(res => {
-    dispatch()
+    dispatch(changeHotRecommendInfoAction(res))
   })
 
 })
@@ -26,6 +26,7 @@ const homeSlice = createSlice({
     goodPriceInfo: {},
     highScoreInfo: {},
     discountInfo: {},
+    hotRecommendInfo: {}
   },
   reducers: {
     changeHighScoreInfoAction(state, action) {
@@ -37,12 +38,15 @@ const homeSlice = createSlice({
     changeDiscountInfoAction(state, action) {
       state.discountInfo = action.payload
     },
+    changeHotRecommendInfoAction(state, action) {
+      state.hotRecommendInfo = action.payload
+    },
 
   },
 })
 
 // 导出方法，该方法与上面的reducer不一致（但是强制绑定，该方法执行必然导致reducer中的同名方法执行，后者生成Redux会在actions参数中产生一个同名的工具函数），是用来外部调用来生成对应的action的工具函数，然后调用dispatch通过reducer进行实际修改
-export const { changeGoodPriceInfoAction, changeHighScoreInfoAction,changeDiscountInfoAction } = homeSlice.actions
+export const { changeGoodPriceInfoAction, changeHighScoreInfoAction,changeDiscountInfoAction,changeHotRecommendInfoAction } = homeSlice.actions
 
 // reducer是为了接收actions并且找到对应切片的方法并修改，相当于执行官
 export default homeSlice.reducer

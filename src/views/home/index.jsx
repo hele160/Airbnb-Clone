@@ -16,11 +16,12 @@ const Home = memo(() => {
   }, [dispatch]);
 
   //从Redux中获取数据
-  const { goodPriceInfo, highScoreInfo, discountInfo } = useSelector(
+  const { goodPriceInfo, highScoreInfo, discountInfo, hotRecommendInfo } = useSelector(
     (state) => ({
       goodPriceInfo: state.home.goodPriceInfo,
       highScoreInfo: state.home.highScoreInfo,
       discountInfo: state.home.discountInfo,
+      hotRecommendInfo: state.home.hotRecommendInfo,
     }),
     shallowEqual,
   );
@@ -33,13 +34,16 @@ const Home = memo(() => {
         {isEmptyObject(discountInfo) && (
           <HomeSectionV2 infoData={discountInfo} />
         )}
+        {isEmptyObject(hotRecommendInfo ) && (
+          <HomeSectionV2 infoData={hotRecommendInfo } />
+        )}
         {isEmptyObject(highScoreInfo) && (
           <HomeSectionV1 infoData={highScoreInfo} />
         )}
-
         {isEmptyObject(goodPriceInfo) && (
           <HomeSectionV1 infoData={goodPriceInfo} />
         )}
+        
       </div>
     </HomeWrapper>
   );
