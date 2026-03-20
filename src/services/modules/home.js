@@ -21,3 +21,13 @@ export function getHomeHotRecommendData() {
     url: "/home/hotrecommenddest"
   })
 }
+export function getHomeLongForData() {
+  return RayRequest.get({
+    url: "/home/longfor"
+  })
+}
+export function getHomePlusData() {
+  return RayRequest.get({
+    url: "/home/plus"
+  })
+}
