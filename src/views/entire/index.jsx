@@ -1,13 +1,16 @@
 import { memo } from "react"
 import { EntireWrapper } from "./style"
+import EntireFilter from "./c-cpns/entire-filter"
+import EntireRooms from "./c-cpns/entire-rooms"
+import EntirePagination from "./c-cpns/entire-pagination" 
 
 
 const Entire = memo(() => {
   return (
     <EntireWrapper>
-      <div className="filter">filter-section</div>
-      <div className="rooms">room-section</div>
-      <div className="paginatioin">room-section</div>
+      <EntireFilter />
+      <EntireRooms />
+      <EntirePagination />
     </EntireWrapper>
   )
 })
