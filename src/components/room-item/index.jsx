@@ -1,19 +1,44 @@
 import PropTypes from "prop-types";
-import React, { memo } from "react";
+import React, { memo, useRef } from "react";
+import { Carousel } from "antd";
 import Rating from "@mui/material/Rating";
 
 import { RoomItemWrapper } from "./style";
+import IconArrowLeft from "@/assets/svg/icon-arrow-left";
+import IconArrowRight from "@/assets/svg/icon-arrow-right";
 
 const RoomItem = memo((props) => {
   const { itemData, itemWidth = "25%" } = props;
+
+  const sliderRef = useRef()
+  function onClickBtnHandle(isLeft = true) {
+    isLeft ? sliderRef.current.prev() : sliderRef.current.next()
+  }
+
   return (
     <RoomItemWrapper
       $verifyColor={itemData?.verify_info?.text_color || "#39576a"}
       $itemWidth={itemWidth}
     >
       <div className="inner">
-        <div className="cover">
-          <img src={itemData.picture_url} alt="" />
+        <div className="slider">
+          <div className="control">
+            <div className="btn left" onClick={()=>onClickBtnHandle(true)}>
+              <IconArrowLeft width="30" height="30" />
+            </div>
+            <div className="btn right" onClick={()=>onClickBtnHandle(false)}>
+              <IconArrowRight width="30" height="30" />
+            </div>
+          </div>
+          <Carousel dots={false} ref={sliderRef}>
+            {itemData?.picture_urls?.map((item) => {
+              return (
+                <div className="cover" key={item}>
+                  <img src={item} alt="picture" />
+                </div>
+              );
+            })}
+          </Carousel>
         </div>
         <div className="desc">
           {itemData.verify_info?.messages?.join(" · ")}

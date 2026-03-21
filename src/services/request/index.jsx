@@ -10,7 +10,7 @@ class RayRequest {
 
     this.instance.interceptors.response.use(
       (res) => res.data,
-      (err) => err,
+      (err) => Promise.reject(err),
     );
   }
 
