@@ -80,7 +80,7 @@ export const RoomItemWrapper = styled.div`
       width: 30%;
       margin: 0 auto;
 
-      .item {
+      .dot-item {
         display: flex;
         justify-content: center;
         align-items: center;
