@@ -1,10 +1,11 @@
 import PropTypes from "prop-types";
 import React, { memo, useCallback } from "react";
-import { useSelector, shallowEqual } from "react-redux";
+import { useSelector, shallowEqual, useDispatch } from "react-redux";
 
 import RoomItem from "@/components/room-item";
 import { RoomWrapper } from "./style";
 import { useNavigate } from "react-router-dom";
+import { changeDetailInfoAction } from "@/store/modules/detial";
 
 const EntireRooms = memo(() => {
   const { roomList , totalCount, isLoading } = useSelector(
@@ -19,9 +20,11 @@ const EntireRooms = memo(() => {
   
   // 点击触发跳转事件
   const navigate = useNavigate()
-  const itemClickHandle = useCallback( () => {
-    navigate("/detial")
-  },[navigate])
+  const dispatch = useDispatch()
+  const itemClickHandle = useCallback( (itemData) => {
+    dispatch(changeDetailInfoAction(itemData))
+    navigate("/detail")
+  },[navigate,dispatch])
   
 
   return (

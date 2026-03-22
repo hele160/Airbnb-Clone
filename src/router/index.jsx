@@ -23,9 +23,5 @@ const routes = [
     path: "/detail",
     element: <Detail />
   },
-  {
-    path: "/demo",
-    element: <Demo />
-  },
 ]
 export default routes
