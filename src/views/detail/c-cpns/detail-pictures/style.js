@@ -3,10 +3,14 @@ import styled from "styled-components";
 export const PicturesWrapper = styled.div`
   position: relative;
 
+
   > .pictures {
     display: flex;
     height: 600px;
-    background-color: #000;
+    background-color: #f5f1f1;
+    margin: 22px 22px 0;
+    border-radius: 22px;
+    overflow: hidden;
 
 
     &:hover {
