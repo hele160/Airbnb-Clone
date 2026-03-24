@@ -1,16 +1,44 @@
-# React + Vite
+# Airbnb Frontend Project
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A complete Airbnb-style frontend project built with React, focused on reusable component architecture, request-layer abstraction, state management, and polished interaction transitions.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19.2 + React DOM 19.2
+- Vite 7.3
+- Redux Toolkit 2.11 + React Redux 9.2
+- React Router DOM 7.13
+- Axios
+- styled-components
+- Less
+- Antd + Material UI
+- react-transition-group
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Home page content rendering with modular component structure
+- Routing between listing page and detail page
+- Search area interactions with transition animations
+- Reusable request layer and centralized state management
 
-## Expanding the ESLint configuration
+## Run
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+pnpm install
+pnpm dev
+```
+
+## Build
+
+```bash
+pnpm build
+pnpm preview
+```
+
+## Note
+
+This is an independently implemented frontend project that demonstrates practical engineering skills, including modular design, maintainability, and user-facing interaction quality.
+
+## Acknowledgement
+
+Special thanks to Coderwhy and related open-source learning materials for inspiration and guidance.
