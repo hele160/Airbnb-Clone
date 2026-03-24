@@ -23,6 +23,13 @@ export default defineConfig({
     host: true,
     port: 3000,
     open: true,
+    proxy: {
+      "/api": {
+        target: "http://codercba.com:1888",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, "/airbnb/api"),
+      },
+    },
   },
 
   css: {

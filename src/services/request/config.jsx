@@ -1,2 +1,2 @@
-export const BASE_URL = "http://codercba.com:1888/airbnb/api"
+export const BASE_URL = import.meta.env.VITE_BASE_URL || "/api"
 export const TIMEOUT = 10000
