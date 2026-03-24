@@ -4,6 +4,7 @@ import styled from "styled-components";
 export const RoomWrapper = styled.div`
   padding: 40px 30px;
   position: relative;
+  margin-top: 128px;
    .list {
     display: flex;
     flex-wrap: wrap;
